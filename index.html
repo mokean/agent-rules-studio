@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Rules Studio: audit, de-drift and convert AGENTS.md, CLAUDE.md and Cursor rules</title>
+<meta name="description" content="Free in-browser tool to score your AGENTS.md, CLAUDE.md, Cursor .mdc and Copilot instructions, find drift and contradictions between them, and export one consistent rule set for every AI coding agent. Nothing is uploaded.">
+<meta property="og:title" content="Agent Rules Studio">
+<meta property="og:description" content="Audit, de-drift and convert AI coding agent rules. 100% in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5efc'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='22' r='3' fill='%2334d399'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs><path d="M9 10h14M9 16h14M9 22h8" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="22" r="3" fill="#34d399"/></svg></span>
+    <span class="brand-name">Agent Rules Studio</span>
+    <span class="brand-by">by LedgerStudio</span>
+  </div>
+  <nav class="top-actions" aria-label="Primary">
+    <button class="btn ghost" id="btn-example" type="button">Load example</button>
+    <button class="icon-btn" id="btn-theme" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="btn primary" id="btn-pro" type="button"><span id="pro-label">Unlock Pro</span></button>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">For Claude Code · Cursor · Codex · Copilot · Gemini CLI · Cline · Windsurf</p>
+    <h1>Keep every AI coding agent reading the <span class="grad">same rules</span>.</h1>
+    <p class="lede">Paste or drop your <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursor/rules/*.mdc</code> or Copilot instructions. Get a 0–100 quality score with line-level fixes, see where your files drifted apart or contradict each other, and export one consistent rule set for every agent.</p>
+    <div class="hero-cta">
+      <button class="btn primary lg" id="btn-example-hero" type="button">Try it with an example repo</button>
+      <label class="btn lg" for="file-input">Open your files</label>
+    </div>
+    <ul class="trust">
+      <li>100% in your browser: files never leave your machine</li>
+      <li>No sign-up</li>
+      <li>Works offline</li>
+    </ul>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <div class="hc-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="hc-title">CLAUDE.md · audit</span></div>
+    <div class="hc-body">
+      <div class="hc-score"><div class="ring" style="--p:58"><span>58</span></div><div><strong>Grade D</strong><br><small>8 findings · 57 lines · ~576 tokens</small></div></div>
+      <div class="hc-find crit"><b>CRITICAL</b> Possible secret on line 43</div>
+      <div class="hc-find med"><b>MEDIUM</b> Emphasis inflation: 6 markers</div>
+      <div class="hc-find low"><b>LOW</b> 4 vague rules (“best practices”, “clean code”…)</div>
+      <div class="hc-find low"><b>LOW</b> Near-duplicate rules on lines 27 and 29</div>
+    </div>
+  </div>
+</section>
+
+<main class="workspace" id="workspace">
+  <aside class="panel files-panel" aria-label="Rule files">
+    <div class="panel-head">
+      <h2>Files</h2>
+      <span class="muted" id="file-count">0</span>
+    </div>
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop rule files here or press Enter to browse">
+      <input type="file" id="file-input" multiple hidden>
+      <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <p><strong>Drop files or a repo folder</strong><br><span class="muted">.md · .mdc · .cursorrules · or paste below</span></p>
+      <div class="dz-actions">
+        <label class="btn sm" for="file-input">Browse files</label>
+        <label class="btn sm" for="folder-input">Open folder</label>
+      </div>
+    </div>
+    <ul class="file-list" id="file-list"></ul>
+    <div class="side-actions">
+      <button class="btn sm" id="btn-add-paste" type="button">+ Paste a file</button>
+      <button class="btn sm ghost" id="btn-clear" type="button">Clear all</button>
+    </div>
+    <div class="privacy-note">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>Processed locally. Nothing is uploaded.</span>
+    </div>
+  </aside>
+
+  <section class="panel editor-panel" aria-label="Editor">
+    <div class="panel-head">
+      <div class="editor-title">
+        <input id="editor-name" class="name-input" aria-label="File name" spellcheck="false" placeholder="AGENTS.md">
+        <span class="badge" id="editor-format">—</span>
+      </div>
+      <div class="editor-meta muted" id="editor-meta"></div>
+    </div>
+    <textarea id="editor" spellcheck="false" aria-label="Rule file content" placeholder="Paste an AGENTS.md, CLAUDE.md or Cursor rule here, or click “Load example”."></textarea>
+  </section>
+
+  <section class="panel results-panel" aria-label="Results">
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button role="tab" class="tab active" data-tab="audit" aria-selected="true" type="button">Audit</button>
+      <button role="tab" class="tab" data-tab="drift" aria-selected="false" type="button">Drift <span class="pro-dot" title="Pro">PRO</span></button>
+      <button role="tab" class="tab" data-tab="convert" aria-selected="false" type="button">Convert</button>
+      <button role="tab" class="tab" data-tab="slim" aria-selected="false" type="button">Slim <span class="pro-dot" title="Pro">PRO</span></button>
+      <button role="tab" class="tab" data-tab="export" aria-selected="false" type="button">Export <span class="pro-dot" title="Pro">PRO</span></button>
+    </div>
+    <div class="tab-panels">
+      <div class="tab-panel active" id="tab-audit" role="tabpanel"></div>
+      <div class="tab-panel" id="tab-drift" role="tabpanel" hidden></div>
+      <div class="tab-panel" id="tab-convert" role="tabpanel" hidden></div>
+      <div class="tab-panel" id="tab-slim" role="tabpanel" hidden></div>
+      <div class="tab-panel" id="tab-export" role="tabpanel" hidden></div>
+    </div>
+  </section>
+</main>
+
+<section class="features" id="features">
+  <h2>What you get</h2>
+  <div class="feature-grid">
+    <article><h3>Quality score &amp; line-level fixes</h3><p>Checks the ~150–200 line budget, vague rules, duplicate and near-duplicate rules, contradictions (semicolons, quotes, exports, package manager), emphasis inflation, leaked secrets, placeholders and Cursor frontmatter mistakes.</p><span class="tier free">Free</span></article>
+    <article><h3>Convert between agents</h3><p>Turn any rule file into AGENTS.md, CLAUDE.md or a Cursor <code>.mdc</code> rule with correct frontmatter and glob scoping.</p><span class="tier free">Free</span></article>
+    <article><h3>Drift report across files</h3><p>Load every instruction file in a repo and see a rule-by-rule matrix, pairwise similarity, rules that only exist in one file, and conflicts between files.</p><span class="tier pro">Pro</span></article>
+    <article><h3>Slim to the line budget</h3><p>Remove duplicates, vague rules, shouting prefixes and TODO placeholders, and see exactly what was removed and how many tokens you saved.</p><span class="tier pro">Pro</span></article>
+    <article><h3>One-click repo bundle (ZIP)</h3><p>Merge all files into one canonical rule set and export AGENTS.md, CLAUDE.md (with <code>@AGENTS.md</code> import), Cursor, Copilot, Gemini, Cline and Windsurf files in the right folders.</p><span class="tier pro">Pro</span></article>
+    <article><h3>Audit report + stack templates</h3><p>Download a Markdown audit report for code review, and start new repos from production-ready templates for Next.js, SaaS, FastAPI and more.</p><span class="tier pro">Pro</span></article>
+  </div>
+  <div class="pricing">
+    <div class="price-card">
+      <h3>Free</h3><p class="price">$0</p>
+      <ul><li>Audit any single file with score and fixes</li><li>Convert to AGENTS.md, CLAUDE.md, Cursor .mdc</li><li>Load multiple files and switch between them</li></ul>
+    </div>
+    <div class="price-card featured">
+      <h3>Pro <span class="tier pro">one-time</span></h3><p class="price">$29 <small>lifetime</small></p>
+      <ul><li>Drift report and conflict detection across files</li><li>Slim / de-duplicate</li><li>Full repo ZIP bundle for 7 agents</li><li>Audit report download, saved workspaces</li><li>Bonus pack: stack templates + CI drift check script</li></ul>
+      <button class="btn primary" id="btn-pro-pricing" type="button">Get Pro</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>Agent Rules Studio · runs entirely in your browser · <a href="https://github.com/mokean/agent-rules-studio" rel="noopener">GitHub</a></span>
+  <span class="muted">Scores are heuristic guidance, not a guarantee of agent behaviour.</span>
+</footer>
+
+<div class="modal-backdrop" id="pro-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+    <button class="icon-btn close" id="pro-close" type="button" aria-label="Close">✕</button>
+    <div class="modal-grid">
+      <div>
+        <p class="eyebrow">Agent Rules Studio Pro</p>
+        <h2 id="pro-title">Stop maintaining five rule files by hand.</h2>
+        <ul class="pro-list">
+          <li>Drift report: rule matrix, similarity and conflicts across every file</li>
+          <li>Slim: cut duplicates, vague rules and noise, with a change log</li>
+          <li>Repo bundle ZIP for AGENTS.md, Claude Code, Cursor, Copilot, Gemini, Cline, Windsurf</li>
+          <li>Markdown audit report and saved workspaces</li>
+          <li>Bonus download: stack templates + CI drift-check script</li>
+        </ul>
+        <a class="btn primary lg" id="buy-link" href="https://ledgerstudiocompany.gumroad.com/l/agent-rules-studio-pro" target="_blank" rel="noopener">Buy Pro · $29 one-time</a>
+      </div>
+      <form id="license-form" class="license-box" novalidate>
+        <h3>Already bought Pro?</h3>
+        <p class="muted">Enter the license key from your Gumroad receipt.</p>
+        <label for="license-input">License key</label>
+        <input id="license-input" name="license" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+        <button class="btn primary" type="submit" id="license-submit">Activate</button>
+        <p class="license-msg" id="license-msg" role="status" aria-live="polite"></p>
+        <button class="btn ghost sm" type="button" id="license-remove" hidden>Deactivate on this browser</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="engine.js"></script>
+<script src="examples.js"></script>
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
