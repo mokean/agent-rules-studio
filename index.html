@@ -3,11 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Rules Studio: audit, de-drift and convert AGENTS.md, CLAUDE.md and Cursor rules</title>
-<meta name="description" content="Free in-browser tool to score your AGENTS.md, CLAUDE.md, Cursor .mdc and Copilot instructions, find drift and contradictions between them, and export one consistent rule set for every AI coding agent. Nothing is uploaded.">
-<meta property="og:title" content="Agent Rules Studio">
+<title>Agent Rules Studio: Audit AGENTS.md, CLAUDE.md &amp; Cursor Rules</title>
+<meta name="description" content="Free in-browser tool that scores AGENTS.md, CLAUDE.md and Cursor rules, finds drift and contradictions, and converts between formats. Nothing is uploaded.">
+<link rel="canonical" href="https://mokean.github.io/agent-rules-studio/">
+<meta property="og:url" content="https://mokean.github.io/agent-rules-studio/">
+<meta property="og:title" content="Agent Rules Studio: audit, de-drift and convert AGENTS.md, CLAUDE.md and Cursor rules">
 <meta property="og:description" content="Audit, de-drift and convert AI coding agent rules. 100% in your browser.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://mokean.github.io/agent-rules-studio/cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Agent Rules Studio: one rule set for every AI coding agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent Rules Studio: audit, de-drift and convert AGENTS.md, CLAUDE.md and Cursor rules">
+<meta name="twitter:description" content="Audit, de-drift and convert AI coding agent rules. 100% in your browser.">
+<meta name="twitter:image" content="https://mokean.github.io/agent-rules-studio/cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Agent Rules Studio",
+  "url": "https://mokean.github.io/agent-rules-studio/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free in-browser tool that scores AGENTS.md, CLAUDE.md and Cursor rules, finds drift and contradictions, and converts between formats.",
+  "offers": [
+    {"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"},
+    {"@type": "Offer", "price": "29", "priceCurrency": "USD", "name": "Pro (one-time)", "url": "https://ledgerstudiocompany.gumroad.com/l/agent-rules-studio-pro"}
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5efc'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='22' r='3' fill='%2334d399'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -130,6 +155,7 @@
       <h3>Pro <span class="tier pro">one-time</span></h3><p class="price">$29 <small>lifetime</small></p>
       <ul><li>Drift report and conflict detection across files</li><li>Slim / de-duplicate</li><li>Full repo ZIP bundle for 7 agents</li><li>Audit report download, saved workspaces</li><li>Bonus pack: stack templates + CI drift check script</li></ul>
       <button class="btn primary" id="btn-pro-pricing" type="button">Get Pro</button>
+      <p class="promo-offer"><a href="https://ledgerstudiocompany.gumroad.com/l/agent-rules-studio-pro/NEWYEAR25" target="_blank" rel="noopener">Launch offer: 25% off Pro ($21.75) with code NEWYEAR25 through Jan 1, 2027.</a></p>
     </div>
   </div>
 </section>
@@ -154,6 +180,7 @@
           <li>Bonus download: stack templates + CI drift-check script</li>
         </ul>
         <a class="btn primary lg" id="buy-link" href="https://ledgerstudiocompany.gumroad.com/l/agent-rules-studio-pro" target="_blank" rel="noopener">Buy Pro · $29 one-time</a>
+        <p class="promo-offer"><a href="https://ledgerstudiocompany.gumroad.com/l/agent-rules-studio-pro/NEWYEAR25" target="_blank" rel="noopener">Launch offer: 25% off Pro ($21.75) with code NEWYEAR25 through Jan 1, 2027.</a></p>
       </div>
       <form id="license-form" class="license-box" novalidate>
         <h3>Already bought Pro?</h3>

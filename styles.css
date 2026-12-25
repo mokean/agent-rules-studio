@@ -292,3 +292,9 @@ pre.out { margin: 0; padding: 12px; font-family: var(--mono); font-size: 12.5px;
 
 /* keep toasts clear of the Pro modal */
 body:has(#pro-modal:not([hidden])) .toast { display: none; }
+
+/* launch offer line (remove after Jan 1, 2027) */
+.promo-offer { margin: 10px 0 0; font-size: 13px; }
+.promo-offer a { color: var(--muted); text-decoration: underline dotted; }
+.promo-offer a:hover { color: inherit; }
+body.is-pro .promo-offer { display: none; }
